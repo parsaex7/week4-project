@@ -21,6 +21,11 @@ object ExpenseValidator {
         } else {
             null
         }
-        return ExpenseErrors(amount = amountError)
+        val participantsError = if (participantIds.isEmpty()) {
+            "Select at least one participant"
+        } else {
+            null
+        }
+        return ExpenseErrors(amount = amountError, participants = participantsError)
     }
 }
